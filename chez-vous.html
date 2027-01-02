@@ -15,8 +15,40 @@
     .form input, .form select, .form textarea { font: inherit; padding: .65rem .8rem; border: 1px solid var(--border-strong); border-radius: 10px; background: #fff; width: 100%; }
     details { margin-bottom: .6rem; }
     summary { cursor: pointer; font-weight: 700; }
-    .offer-badge + .offer-top { margin-top: 1.4rem; }
-    #recrutement { background: var(--bg-card); }
+    .offres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    .offres .offer-card { display: flex; flex-direction: column; gap: .6rem; padding-top: 3rem; position: relative; }
+    .picto { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 12px; background: var(--bg-hover); color: var(--forest); }
+    .besoin { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; min-height: 2.8em; }
+    .offres h3 { color: var(--forest); }
+    .meta { font-weight: 600; }
+    .offres ul { list-style: none; padding: 0; font-size: .9rem; }
+    .offres li { padding: .35rem 0; border-top: 1px solid var(--border); }
+    .bas { margin-top: auto; display: grid; gap: .6rem; text-align: center; }
+    .bas .offer-price { font-size: 1.15rem; min-height: 2.2em; }
+    .detail { color: var(--forest); text-decoration: underline; font-size: .9rem; }
+    .tableau { overflow-x: auto; margin-top: 1rem; }
+    table { width: 100%; min-width: 620px; border-collapse: collapse; font-size: .92rem; }
+    th, td { text-align: left; padding: .75rem .6rem; border-bottom: 1px solid var(--border); }
+    .etapes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
+    @media (max-width: 1050px) { .offres { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 640px) { .offres, .etapes { grid-template-columns: minmax(0, 1fr); } }
+    .hero-b2b { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: center; padding: 2rem 0 1rem; }
+    .hero-b2b h1 { color: var(--forest); font-size: clamp(2.1rem, 4.4vw, 3.4rem); line-height: 1.12; text-transform: uppercase; margin: .6rem 0 1.2rem; }
+    .sur-titre { font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #6e5426; }
+    .chapo { color: var(--text-muted); font-size: 1.1rem; margin-bottom: 1.5rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 1.2rem; align-items: center; }
+    .lien { color: var(--forest); font-weight: 700; text-decoration: underline; }
+    .illu { width: 100%; height: auto; border: 1px solid var(--border-strong); border-radius: 18px; box-shadow: var(--shadow); }
+    @media (max-width: 820px) { .hero-b2b { grid-template-columns: 1fr; } }
+    .ludo h2 { color: var(--forest); margin: .3rem 3rem .8rem 0; }
+    .ludo h3 { margin: 1.2rem 0 .4rem; font-size: 1rem; }
+    .ludo ul { padding-left: 1.2rem; }
+    .promesse { font-size: 1.1rem; font-weight: 600; }
+    .calcul { background: var(--bg-hover); border-radius: var(--radius); padding: 1rem; margin-top: 1.2rem; }
+    .calcul input { font: inherit; width: 7rem; padding: .5rem .7rem; border: 1px solid var(--border-strong); border-radius: 10px; margin-left: .5rem; }
+    .resultat { margin-top: .8rem; font-size: 1.05rem; }
+    .resultat strong { color: var(--forest); }
+    .offres .offer-badge { right: .85rem; }
   </style>
 </head>
 <body>
@@ -40,58 +72,109 @@
   <div class="menu-overlay" id="menuOverlay"></div>
 
   <main class="container">
-    <section class="hero-book">
+    <section class="hero-b2b">
       <div>
-        <span class="badge-hero">Strasbourg & Eurométropole • Visio partout</span>
-        <h1>La soirée jeux<br />vient chez vous.</h1>
-        <p>On apporte les jeux, on explique les règles et on anime. Vous n’avez plus qu’à jouer.</p>
-        <div class="hero-actions">
+        <p class="sur-titre">Particuliers · Strasbourg &amp; Eurométropole · Visio partout</p>
+        <h1>La soirée jeux vient chez vous</h1>
+        <p class="chapo">Nous apportons les jeux, expliquons les règles et animons. Vous n’avez plus qu’à jouer.</p>
+        <div class="actions">
           <a href="#devis" class="btn-primary">Demander un devis</a>
-          <a href="#offres" class="btn-secondary">Voir les formules</a>
+          <a href="#offres" class="lien">Voir les formules</a>
         </div>
       </div>
-      <div class="hero-right">
-        <div class="hero-note"><strong>1. Vous demandez</strong>La date, le nombre de joueurs et vos envies.</div>
-        <div class="hero-note"><strong>2. On confirme</strong>Vous recevez une proposition et son prix.</div>
-        <div class="hero-note"><strong>3. On joue</strong>Chez vous ou en visio.</div>
-      </div>
+      <svg class="illu" viewBox="0 0 600 460" role="img" aria-label="Illustration de quatre amis qui jouent à un jeu de société dans un salon"><rect width="600" height="460" rx="18" fill="#efe6d3"/><g fill="#fbf8f1" stroke="#c7b698" stroke-width="3"><rect x="34" y="34" width="150" height="104" rx="8"/><path d="M109 34v104M34 86h150" fill="none"/></g><g stroke="#a88346" stroke-width="3"><path d="M300 0v38"/><path d="M272 62q0-26 28-26t28 26z" fill="#a88346"/></g><g><path d="M540 250q-46-30-34-92 30 28 34 92zM546 250q-2-70 34-104 14 64-34 104zM542 250q-30-64 4-118 28 58-4 118z" fill="#29543c"/><path d="M522 250h42l-6 42h-30z" fill="#a88346"/></g><g><path d="M398 128h166" stroke="#9c7243" stroke-width="8"/><rect x="408" y="84" width="24" height="40" fill="#1f402e"/><rect x="436" y="92" width="22" height="32" fill="#b8432f"/><rect x="462" y="78" width="26" height="46" fill="#a88346"/><rect x="496" y="106" width="54" height="18" fill="#3f5a6b"/></g><path d="M190 24q105 46 210 0" fill="none" stroke="#a88346" stroke-width="2.5"/><g fill="#b8432f"><path d="M214 34l22 7-16 20z"/><path d="M356 41l22-7-6 27z"/></g><g fill="#1f402e"><path d="M246 44l24 3-13 23z"/><path d="M322 47l24-3-11 26z"/></g><rect x="46" y="212" width="508" height="130" rx="44" fill="#c9b48f"/><g transform="translate(112 0)"><rect x="-15" y="168" width="30" height="38" rx="12" fill="#e8b48a"/><path d="M-76 340v-82q0-54 52-62l24 18 24-18q52 8 52 62v82z" fill="#1f402e"/><path d="M-22 198q22 24 44 0" fill="none" stroke="#fbf8f1" stroke-width="7" stroke-linecap="round"/><ellipse cx="0" cy="142" rx="38" ry="43" fill="#e8b48a"/><circle cx="0" cy="88" r="17" fill="#3b2b22"/><path d="M-40 138q0-46 40-46t40 46q-18-26-40-26t-40 26z" fill="#3b2b22"/><circle cx="-10" cy="144" r="3.6" fill="#2a241d"/><circle cx="18" cy="144" r="3.6" fill="#2a241d"/><path d="M-9 160q13 12 26 0" fill="none" stroke="#2a241d" stroke-width="3.2" stroke-linecap="round"/></g><g transform="translate(237 0)"><rect x="-15" y="168" width="30" height="38" rx="12" fill="#8a5a3c"/><path d="M-76 340v-82q0-54 52-62l24 18 24-18q52 8 52 62v82z" fill="#a88346"/><path d="M-22 198q22 24 44 0" fill="none" stroke="#fbf8f1" stroke-width="7" stroke-linecap="round"/><ellipse cx="0" cy="142" rx="38" ry="43" fill="#8a5a3c"/><circle cx="-33" cy="122" r="17" fill="#1d1613"/><circle cx="-19" cy="104" r="17" fill="#1d1613"/><circle cx="0" cy="97" r="17" fill="#1d1613"/><circle cx="19" cy="104" r="17" fill="#1d1613"/><circle cx="33" cy="122" r="17" fill="#1d1613"/><circle cx="-39" cy="140" r="17" fill="#1d1613"/><circle cx="39" cy="140" r="17" fill="#1d1613"/><circle cx="-12" cy="144" r="3.6" fill="#2a241d"/><circle cx="16" cy="144" r="3.6" fill="#2a241d"/><path d="M-11 160q13 12 26 0" fill="none" stroke="#2a241d" stroke-width="3.2" stroke-linecap="round"/></g><g transform="translate(367 0)"><rect x="-15" y="168" width="30" height="38" rx="12" fill="#f1c9a5"/><path d="M-76 340v-82q0-54 52-62l24 18 24-18q52 8 52 62v82z" fill="#3f5a6b"/><path d="M-22 198q22 24 44 0" fill="none" stroke="#fbf8f1" stroke-width="7" stroke-linecap="round"/><ellipse cx="0" cy="142" rx="38" ry="43" fill="#f1c9a5"/><path d="M-40 140q-6-50 40-50t40 44q-14-4-22-22-22 20-58 28z" fill="#6e5426"/><circle cx="-16" cy="144" r="3.6" fill="#2a241d"/><circle cx="12" cy="144" r="3.6" fill="#2a241d"/><path d="M-15 160q13 12 26 0" fill="none" stroke="#2a241d" stroke-width="3.2" stroke-linecap="round"/><g fill="none" stroke="#2a241d" stroke-width="2.4"><circle cx="-16" cy="144" r="10"/><circle cx="12" cy="144" r="10"/><path d="M-6 143h8"/></g></g><g transform="translate(492 0)"><path d="M-50 150q-4-66 50-66t50 66l8 78q-20 14-32-4h-52q-12 18-32 4z" fill="#2a1c14"/><rect x="-15" y="168" width="30" height="38" rx="12" fill="#b97d55"/><path d="M-76 340v-82q0-54 52-62l24 18 24-18q52 8 52 62v82z" fill="#7a3f36"/><path d="M-22 198q22 24 44 0" fill="none" stroke="#fbf8f1" stroke-width="7" stroke-linecap="round"/><ellipse cx="0" cy="142" rx="38" ry="43" fill="#b97d55"/><path d="M-40 142q0-50 40-50t40 50q-30-6-46-30-10 22-34 30z" fill="#2a1c14"/><circle cx="-18" cy="144" r="3.6" fill="#2a241d"/><circle cx="10" cy="144" r="3.6" fill="#2a241d"/><path d="M-17 160q13 12 26 0" fill="none" stroke="#2a241d" stroke-width="3.2" stroke-linecap="round"/></g><path d="M54 296h492l36 92H18z" fill="#c89a62"/><path d="M18 388h564v22q0 8-8 8H26q-8 0-8-8z" fill="#9c7243"/><path d="M52 418h22v42H52zM526 418h22v42h-22z" fill="#9c7243"/><path d="M248 326l13-13h26l13 13-13 13h-26z" fill="#6f9a4f" stroke="#fbf8f1" stroke-width="3" stroke-linejoin="round"/><path d="M300 326l13-13h26l13 13-13 13h-26z" fill="#dcb04a" stroke="#fbf8f1" stroke-width="3" stroke-linejoin="round"/><path d="M222 345l13-13h26l13 13-13 13h-26z" fill="#29543c" stroke="#fbf8f1" stroke-width="3" stroke-linejoin="round"/><path d="M274 345l13-13h26l13 13-13 13h-26z" fill="#5f93a6" stroke="#fbf8f1" stroke-width="3" stroke-linejoin="round"/><path d="M326 345l13-13h26l13 13-13 13h-26z" fill="#6f9a4f" stroke="#fbf8f1" stroke-width="3" stroke-linejoin="round"/><path d="M248 364l13-13h26l13 13-13 13h-26z" fill="#b5673f" stroke="#fbf8f1" stroke-width="3" stroke-linejoin="round"/><path d="M300 364l13-13h26l13 13-13 13h-26z" fill="#29543c" stroke="#fbf8f1" stroke-width="3" stroke-linejoin="round"/><path transform="translate(262 328)" d="M0-22a7 7 0 0 1 5 12l11 5v6l-8 1 6 14h-10l-4-8-4 8h-10l6-14-8-1v-6l11-5a7 7 0 0 1 5-12z" fill="#b8432f"/><path transform="translate(338 345)" d="M0-22a7 7 0 0 1 5 12l11 5v6l-8 1 6 14h-10l-4-8-4 8h-10l6-14-8-1v-6l11-5a7 7 0 0 1 5-12z" fill="#1f402e"/><path transform="translate(298 366)" d="M0-22a7 7 0 0 1 5 12l11 5v6l-8 1 6 14h-10l-4-8-4 8h-10l6-14-8-1v-6l11-5a7 7 0 0 1 5-12z" fill="#e0b23c"/><g transform="translate(208 366) rotate(-14)"><rect x="-13" y="-13" width="26" height="26" rx="6" fill="#fff" stroke="#c7b698" stroke-width="2"/><g fill="#1f402e"><circle cx="-6" cy="-6" r="2.8"/><circle r="2.8"/><circle cx="6" cy="6" r="2.8"/></g></g><g transform="translate(404 362) rotate(18)"><rect x="-13" y="-13" width="26" height="26" rx="6" fill="#fff" stroke="#c7b698" stroke-width="2"/><g fill="#1f402e"><circle cx="-6" cy="-6" r="2.8"/><circle r="2.8"/><circle cx="6" cy="6" r="2.8"/></g></g><g><rect x="428" y="316" width="62" height="32" rx="4" fill="#1f402e"/><rect x="428" y="310" width="62" height="12" rx="4" fill="#29543c"/><circle cx="459" cy="334" r="6" fill="#e0c48c"/></g><g><rect x="100" y="334" width="28" height="30" rx="5" fill="#fbf8f1" stroke="#c7b698" stroke-width="2"/><path d="M128 340q14 2 0 16" fill="none" stroke="#c7b698" stroke-width="4"/></g><path d="M62 262Q52 330 150 340" fill="none" stroke="#1f402e" stroke-width="28" stroke-linecap="round"/><circle cx="150" cy="340" r="14" fill="#e8b48a"/><g transform="translate(146 340) rotate(-18)"><rect x="-14" y="-40" width="28" height="40" rx="4" fill="#fff" stroke="#c7b698" stroke-width="2"/><path d="M0-29l7 9-7 9-7-9z" fill="#1f402e"/></g><g transform="translate(160 338) rotate(2)"><rect x="-14" y="-40" width="28" height="40" rx="4" fill="#fff" stroke="#c7b698" stroke-width="2"/><path d="M0-29l7 9-7 9-7-9z" fill="#b8432f"/></g><g transform="translate(173 342) rotate(20)"><rect x="-14" y="-40" width="28" height="40" rx="4" fill="#fff" stroke="#c7b698" stroke-width="2"/><path d="M0-29l7 9-7 9-7-9z" fill="#a88346"/></g><path d="M287 262Q300 300 285 316" fill="none" stroke="#a88346" stroke-width="28" stroke-linecap="round"/><circle cx="285" cy="316" r="14" fill="#8a5a3c"/><path d="M417 262Q448 300 392 326" fill="none" stroke="#3f5a6b" stroke-width="28" stroke-linecap="round"/><circle cx="392" cy="326" r="14" fill="#f1c9a5"/><path d="M542 262Q556 336 466 372" fill="none" stroke="#7a3f36" stroke-width="28" stroke-linecap="round"/><circle cx="466" cy="372" r="14" fill="#b97d55"/><g transform="translate(462 372) rotate(-16)"><rect x="-14" y="-40" width="28" height="40" rx="4" fill="#fff" stroke="#c7b698" stroke-width="2"/><path d="M0-29l7 9-7 9-7-9z" fill="#3f5a6b"/></g><g transform="translate(478 371) rotate(10)"><rect x="-14" y="-40" width="28" height="40" rx="4" fill="#fff" stroke="#c7b698" stroke-width="2"/><path d="M0-29l7 9-7 9-7-9z" fill="#b8432f"/></g></svg>
     </section>
 
     <section class="section" id="offres">
-      <div class="section-header"><h2>Nos formules</h2><span class="swipe-hint">Glisser ↔</span></div>
-      <div class="services-grid">
+      <div class="section-header"><h2>Nos formules chez vous</h2></div>
+      <div class="offres">
         <article class="offer-card featured">
           <span class="offer-badge">Populaire</span>
-          <div class="offer-top"><div class="card-icon">👑</div><div><h3>Anniversaire adulte</h3><span class="offer-price">Dès 180 € / soirée</span></div></div>
-          <p>2h30 de jeux d’ambiance animés, pour 6 à 12 joueurs.</p>
-          <a href="#devis" class="btn-primary" data-formule="Anniversaire adulte">Réserver</a>
+          <div class="picto"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18h16M4 15 3 6l5 4 4-6 4 6 5-4-1 9z"/></svg></div>
+          <p class="besoin">Fêter en grand</p>
+          <h3>Anniversaire adulte</h3>
+          <p class="meta">6 à 12 joueurs · 2h30</p>
+          <ul><li>Jeux d’ambiance animés</li><li>Chez vous ou lieu au choix</li><li>Soirée ou week-end</li></ul>
+          <div class="bas">
+            <span class="offer-price">Dès 180 € / soirée</span>
+            <a class="btn-primary" href="#devis" data-devis="Anniversaire adulte">Demander un devis</a>
+            <a class="detail" href="#devis" data-info="Anniversaire adulte">En savoir plus</a>
+          </div>
         </article>
         <article class="offer-card">
-          <div class="offer-top"><div class="card-icon">🎈</div><div><h3>Anniversaire enfant</h3><span class="offer-price">Dès 150 €</span></div></div>
-          <p>2h de jeux adaptés à l’âge, avec un adulte de la famille présent.</p>
-          <a href="#devis" class="btn-secondary" data-formule="Anniversaire enfant">Réserver</a>
+          
+          <div class="picto"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15c-3.5 0-6-3-6-6.500a6 6 0 0 1 12 0c0 3.500-2.500 6.500-6 6.500zM12 15l-1 2h2zM12 17c-2 2 2 3 0 5"/></svg></div>
+          <p class="besoin">Occuper les enfants</p>
+          <h3>Anniversaire enfant</h3>
+          <p class="meta">2h · chez vous</p>
+          <ul><li>Jeux adaptés à l’âge</li><li>Règles expliquées</li><li>Mercredi ou week-end</li></ul>
+          <div class="bas">
+            <span class="offer-price">Dès 150 €</span>
+            <a class="btn-primary" href="#devis" data-devis="Anniversaire enfant">Demander un devis</a>
+            <a class="detail" href="#devis" data-info="Anniversaire enfant">En savoir plus</a>
+          </div>
         </article>
         <article class="offer-card">
-          <div class="offer-top"><div class="card-icon">💍</div><div><h3>EVJF / EVG</h3><span class="offer-price">Dès 220 €</span></div></div>
-          <p>Défis par équipes et épreuves pour fêter les futurs mariés.</p>
-          <a href="#devis" class="btn-secondary" data-formule="EVJF / EVG">Demander un devis</a>
+          
+          <div class="picto"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/></svg></div>
+          <p class="besoin">Fêter les futurs mariés</p>
+          <h3>EVJF / EVG</h3>
+          <p class="meta">Journée ou soirée</p>
+          <ul><li>Défis par équipes</li><li>Épreuves sur les mariés</li><li>Chez vous ou en gîte</li></ul>
+          <div class="bas">
+            <span class="offer-price">Dès 220 €</span>
+            <a class="btn-primary" href="#devis" data-devis="EVJF / EVG">Demander un devis</a>
+            <a class="detail" href="#devis" data-info="EVJF / EVG">En savoir plus</a>
+          </div>
         </article>
         <article class="offer-card">
-          <div class="offer-top"><div class="card-icon">🍻</div><div><h3>Soirée entre amis</h3><span class="offer-price">Dès 120 € / soirée</span></div></div>
-          <p>2h30 de parties animées et de règles expliquées, pour 4 à 8 joueurs.</p>
-          <a href="#devis" class="btn-secondary" data-formule="Soirée entre amis">Réserver</a>
+          
+          <div class="picto"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14l-7 9zM12 12v8M8 21h8"/></svg></div>
+          <p class="besoin">Se retrouver</p>
+          <h3>Soirée entre amis</h3>
+          <p class="meta">4 à 8 joueurs · 2h30</p>
+          <ul><li>Parties animées</li><li>Règles expliquées</li><li>Chez vous</li></ul>
+          <div class="bas">
+            <span class="offer-price">Dès 120 € / soirée</span>
+            <a class="btn-primary" href="#devis" data-devis="Soirée entre amis">Demander un devis</a>
+            <a class="detail" href="#devis" data-info="Soirée entre amis">En savoir plus</a>
+          </div>
         </article>
         <article class="offer-card">
-          <div class="offer-top"><div class="card-icon">📦</div><div><h3>La Box mensuelle</h3><span class="offer-price">25 € / mois</span></div></div>
-          <p>3 jeux à découvrir, échangés chaque mois, avec leurs mémos de règles.</p>
-          <a href="#devis" class="btn-secondary" data-formule="Box mensuelle">M’abonner</a>
+          
+          <div class="picto"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l9-5 9 5v9l-9 5-9-5zM3 8l9 5 9-5M12 13v9"/></svg></div>
+          <p class="besoin">Varier les plaisirs</p>
+          <h3>Box mensuelle</h3>
+          <p class="meta">3 jeux · chaque mois</p>
+          <ul><li>Mémos de règles inclus</li><li>Échange mensuel</li><li>Retrait et retour à convenir</li></ul>
+          <div class="bas">
+            <span class="offer-price">25 € / mois</span>
+            <a class="btn-primary" href="#devis" data-devis="Box mensuelle">Demander un devis</a>
+            <a class="detail" href="#devis" data-info="Box mensuelle">En savoir plus</a>
+          </div>
         </article>
         <article class="offer-card featured">
           <span class="offer-badge">Coup de cœur</span>
-          <div class="offer-top"><div class="card-icon">💻</div><div><h3>Règles en visio</h3><span class="offer-price">10 € / jeu</span></div></div>
-          <p>On vous explique les règles à distance, pour jouer sans lire la notice.</p>
-          <a href="#devis" class="btn-primary" data-formule="Règles en visio">Réserver</a>
+          <div class="picto"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H4zM2 20h20M10 8l5 2.500-5 2.500z"/></svg></div>
+          <p class="besoin">Jouer sans notice</p>
+          <h3>Règles en visio</h3>
+          <p class="meta">À distance · sur rendez-vous</p>
+          <ul><li>Explication en visio</li><li>Prix par jeu</li><li>Partie lancée plus vite</li></ul>
+          <div class="bas">
+            <span class="offer-price">10 € / jeu</span>
+            <a class="btn-primary" href="#devis" data-devis="Règles en visio">Demander un devis</a>
+            <a class="detail" href="#devis" data-info="Règles en visio">En savoir plus</a>
+          </div>
         </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Comment ça se passe</h2>
+      <div class="etapes">
+        <div class="box"><strong>1. Vous demandez</strong><p>La date, le nombre de joueurs et vos envies.</p></div>
+        <div class="box"><strong>2. On confirme</strong><p>Vous recevez une proposition et son prix.</p></div>
+        <div class="box"><strong>3. On joue</strong><p>Chez vous ou en visio.</p></div>
       </div>
     </section>
 
@@ -126,7 +209,229 @@
 
   <footer class="footer"><p>© 2026 Next Move</p></footer>
 
+  <div class="product-modal" id="infoModal">
+    <div class="product-backdrop" data-ferme></div>
+    <div class="product-sheet ludo" role="dialog" aria-modal="true" aria-labelledby="infoTitre" style="max-width:620px; max-height:90vh; overflow-y:auto">
+      <button class="modal-close" data-ferme aria-label="Fermer">✕</button>
+      <span class="product-tag">Notre formule</span>
+      <h2 id="infoTitre"></h2>
+      <p class="promesse" id="infoPromesse"></p>
+      <p id="infoAppui"></p>
+      <h3>Comment ça démarre</h3>
+      <ul id="infoEtapes"></ul>
+      <div class="calcul" id="infoBloc"></div>
+      <h3>Les conditions</h3>
+      <ul id="infoConditions"></ul>
+      <p style="margin-top:1.2rem"><button class="btn-primary" id="infoDevis">Demander un devis</button></p>
+    </div>
+  </div>
+
   <script src="app.js"></script>
-  <script src="formules.js"></script>
+  <script>
+    (() => {
+      const formules = {
+  "Anniversaire adulte": {
+    "promesse": "Profitez de votre fête : les jeux d’ambiance mêlent vos amis, votre famille et vos collègues, même ceux qui ne se connaissent pas encore.",
+    "appui": "Nous apportons les jeux et animons, vous n’avez rien à préparer.",
+    "etapes": [
+      "Vous nous indiquez la date, le lieu et le nombre d’invités.",
+      "Nous choisissons des jeux adaptés au groupe.",
+      "Le jour J, nous expliquons les règles et animons."
+    ],
+    "bref": [
+      [
+        "Durée",
+        "2h30"
+      ],
+      [
+        "Lieu",
+        "Chez vous ou le lieu de votre choix"
+      ],
+      [
+        "Tarif",
+        "Dès 180 € / soirée"
+      ]
+    ],
+    "conditions": [
+      "6 à 12 joueurs.",
+      "Jeux et animation inclus.",
+      "En soirée ou le week-end, sur réservation."
+    ]
+  },
+  "Anniversaire enfant": {
+    "promesse": "Offrez-leur un anniversaire qui rassemble : des jeux à leur portée, où chacun trouve sa place et joue avec les autres.",
+    "appui": "Nous apportons les jeux et expliquons les règles, vous profitez du moment.",
+    "etapes": [
+      "Vous nous indiquez la date, l’âge et le nombre d’enfants.",
+      "Nous préparons des jeux adaptés à leur âge.",
+      "Le jour J, nous lançons et accompagnons les parties."
+    ],
+    "bref": [
+      [
+        "Durée",
+        "2h"
+      ],
+      [
+        "Lieu",
+        "Chez vous"
+      ],
+      [
+        "Tarif",
+        "Dès 150 €"
+      ]
+    ],
+    "conditions": [
+      "Un adulte de la famille présent.",
+      "Mercredi ou week-end, sur réservation.",
+      "Une table et des chaises à prévoir."
+    ]
+  },
+  "EVJF / EVG": {
+    "promesse": "Soudez la bande avant le grand jour : des défis par équipes font rire et se rencontrer des invités qui ne se connaissent pas encore.",
+    "appui": "Nous préparons les épreuves et animons, la surprise reste entière.",
+    "etapes": [
+      "Vous nous parlez des futurs mariés.",
+      "Nous préparons les défis et les épreuves.",
+      "Le jour J, nous animons les équipes."
+    ],
+    "bref": [
+      [
+        "Moment",
+        "Journée ou soirée"
+      ],
+      [
+        "Lieu",
+        "Chez vous ou dans un gîte"
+      ],
+      [
+        "Tarif",
+        "Dès 220 €"
+      ]
+    ],
+    "conditions": [
+      "Défis et jeux inclus.",
+      "Sur réservation.",
+      "Une table et des chaises à prévoir."
+    ]
+  },
+  "Soirée entre amis": {
+    "promesse": "Retrouvez-vous vraiment : autour de la table, les téléphones s’oublient et la soirée se partage.",
+    "appui": "Nous apportons les jeux et expliquons les règles, personne ne lit la notice.",
+    "etapes": [
+      "Vous nous indiquez la date et le nombre de joueurs.",
+      "Nous choisissons des jeux selon vos envies.",
+      "Le soir venu, nous expliquons et animons les parties."
+    ],
+    "bref": [
+      [
+        "Durée",
+        "2h30"
+      ],
+      [
+        "Lieu",
+        "Chez vous"
+      ],
+      [
+        "Tarif",
+        "Dès 120 € / soirée"
+      ]
+    ],
+    "conditions": [
+      "4 à 8 joueurs.",
+      "En soirée, sur réservation.",
+      "Une table et des chaises à prévoir."
+    ]
+  },
+  "Box mensuelle": {
+    "promesse": "Créez un rendez-vous à la maison : chaque mois, de nouveaux jeux à partager en solo, en couple ou en famille.",
+    "appui": "Nous choisissons la sélection, vous n’avez pas à acheter les jeux.",
+    "etapes": [
+      "Vous nous indiquez pour qui est la box.",
+      "Vous recevez 3 jeux et leurs mémos de règles.",
+      "Chaque mois, vous les échangez contre 3 autres."
+    ],
+    "bref": [
+      [
+        "Rythme",
+        "Échange chaque mois"
+      ],
+      [
+        "Retrait et retour",
+        "À convenir"
+      ],
+      [
+        "Tarif",
+        "25 € / mois"
+      ]
+    ],
+    "conditions": [
+      "3 jeux par mois.",
+      "Mémos de règles inclus."
+    ]
+  },
+  "Règles en visio": {
+    "promesse": "Lancez la partie sans dispute sur la notice : tout le monde comprend en même temps et joue ensemble.",
+    "appui": "Nous expliquons et jouons le premier tour avec vous.",
+    "etapes": [
+      "Vous nous indiquez le jeu et vos disponibilités.",
+      "Nous fixons un rendez-vous en visio.",
+      "Nous installons le jeu avec vous et lançons le premier tour."
+    ],
+    "bref": [
+      [
+        "Lieu",
+        "À distance, en visio"
+      ],
+      [
+        "Moment",
+        "Sur rendez-vous"
+      ],
+      [
+        "Tarif",
+        "10 € par jeu"
+      ]
+    ],
+    "conditions": [
+      "Vous disposez du jeu chez vous.",
+      "Le tarif s’entend par jeu."
+    ]
+  }
+};
+      const $ = id => document.getElementById(id);
+      const modale = $('infoModal');
+      let choix = '';
+
+      const liste = t => t.map(x => `<li>${x}</li>`).join('');
+      const ouvre = nom => {
+        const f = formules[choix = nom];
+        $('infoTitre').textContent = nom;
+        $('infoPromesse').textContent = f.promesse;
+        $('infoAppui').textContent = f.appui;
+        $('infoEtapes').innerHTML = liste(f.etapes);
+        $('infoConditions').innerHTML = liste(f.conditions);
+        $('infoBloc').innerHTML = f.bref.map(([k, v]) => `<p><strong>${k} :</strong> ${v}</p>`).join('');
+        modale.classList.add('open');
+        modale.querySelector('.product-sheet').scrollTop = 0;
+      };
+      const ferme = () => modale.classList.remove('open');
+      const devis = nom => {
+        $('formule').value = nom;
+        $('devis').scrollIntoView({ behavior: 'smooth' });
+      };
+      document.querySelectorAll('[data-info]').forEach(lien => {
+        const carte = lien.closest('.offer-card');
+        carte.style.cursor = 'pointer';
+        carte.addEventListener('click', e => { e.preventDefault(); ouvre(lien.dataset.info); });
+      });
+      document.querySelectorAll('[data-devis]').forEach(b => b.addEventListener('click', e => {
+        e.preventDefault();
+        e.stopPropagation();
+        devis(b.dataset.devis);
+      }));
+      modale.querySelectorAll('[data-ferme]').forEach(el => el.addEventListener('click', ferme));
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') ferme(); });
+      $('infoDevis').addEventListener('click', () => { ferme(); devis(choix); });
+    })();
+  </script>
 </body>
 </html>
