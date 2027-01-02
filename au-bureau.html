@@ -95,7 +95,7 @@
           <div class="bas">
             <span class="offer-price">250 € HT</span>
             <a class="btn-primary" href="#devis" data-devis="La Pause jeu">Demander un devis</a>
-            <a class="detail" href="#devis" data-formule="La Pause jeu">En savoir plus</a>
+            <a class="detail" href="#devis" data-info="La Pause jeu">En savoir plus</a>
           </div>
         </article>
         <article class="offer-card">
@@ -108,7 +108,7 @@
           <div class="bas">
             <span class="offer-price">De 450 à 600 € HT</span>
             <a class="btn-primary" href="#devis" data-devis="Team building">Demander un devis</a>
-            <a class="detail" href="#devis" data-formule="Team building">En savoir plus</a>
+            <a class="detail" href="#devis" data-info="Team building">En savoir plus</a>
           </div>
         </article>
         <article class="offer-card">
@@ -121,7 +121,7 @@
           <div class="bas">
             <span class="offer-price">À partir de 100 € HT</span>
             <a class="btn-primary" href="#devis" data-devis="Afterwork">Demander un devis</a>
-            <a class="detail" href="#devis" data-formule="Afterwork">En savoir plus</a>
+            <a class="detail" href="#devis" data-info="Afterwork">En savoir plus</a>
           </div>
         </article>
         <article class="offer-card">
@@ -129,12 +129,12 @@
           <div class="picto"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h4v16H4zM10 4h4v16h-4zM16.5 5l3.8-1 3 15.5-3.8 1z" transform="translate(-1.5 0)"/></svg></div>
           <p class="besoin">Installer le jeu au quotidien</p>
           <h3>Ludothèque au bureau</h3>
-          <p class="meta">À partir de 8 jeux · sans engagement</p>
-          <ul><li>Animation de lancement incluse</li><li>Échange chaque trimestre</li><li>Libre accès dans vos locaux</li></ul>
+          <p class="meta" aria-hidden="true">&nbsp;</p>
+          <ul><li>Animation de lancement incluse</li><li>Sans engagement</li><li>Libre accès dans vos locaux</li></ul>
           <div class="bas">
-            <span class="offer-price">Dès 60 € HT / mois</span>
+            <span class="offer-price">60 € HT / trimestre</span>
             <a class="btn-primary" href="#devis" data-devis="Ludothèque au bureau">Demander un devis</a>
-            <a class="detail" href="#devis" data-ludo>En savoir plus</a>
+            <a class="detail" href="#devis" data-info="Ludothèque au bureau">En savoir plus</a>
           </div>
         </article>
       </div>
@@ -149,7 +149,7 @@
             <tr><th scope="row">La Pause jeu</th><td>1h30, le midi</td><td>Selon votre demande</td><td>Règles expliquées</td><td>250 €</td></tr>
             <tr><th scope="row">Team building</th><td>2h30</td><td>12 à 20</td><td>Tournoi animé</td><td>450 à 600 €</td></tr>
             <tr><th scope="row">Afterwork</th><td>Soirée</td><td>Selon votre demande</td><td>Animateur</td><td>dès 100 €</td></tr>
-            <tr><th scope="row">Ludothèque</th><td>Sans engagement</td><td>Toute l’entreprise</td><td>Lancement animé, puis libre accès</td><td>dès 60 € / mois</td></tr>
+            <tr><th scope="row">Ludothèque</th><td>Sans engagement</td><td>Toute l’entreprise</td><td>Lancement animé, puis libre accès</td><td>60 € / trimestre</td></tr>
           </tbody>
         </table>
       </div>
@@ -201,78 +201,182 @@
 
   <footer class="footer"><p>© 2026 Déjoueurs</p></footer>
 
-  <div class="product-modal" id="ludoModal">
+  <div class="product-modal" id="infoModal">
     <div class="product-backdrop" data-ferme></div>
-    <div class="product-sheet ludo" role="dialog" aria-modal="true" aria-labelledby="ludoTitre" style="max-width:620px; max-height:90vh; overflow-y:auto">
+    <div class="product-sheet ludo" role="dialog" aria-modal="true" aria-labelledby="infoTitre" style="max-width:620px; max-height:90vh; overflow-y:auto">
       <button class="modal-close" data-ferme aria-label="Fermer">✕</button>
       <span class="product-tag">Notre formule</span>
-      <h2 id="ludoTitre">Ludothèque au bureau</h2>
-      <p class="promesse">Une pause sans écran, où les équipes se rencontrent. Nous installons, nous renouvelons, vous n’avez rien à gérer.</p>
-      <h3>Imaginez</h3>
-      <p>12h45. Quatre collègues de services différents lancent un Skyjo. Quinze minutes plus tard, ils reprennent le travail avec une histoire à raconter.</p>
+      <h2 id="infoTitre"></h2>
+      <p class="promesse" id="infoPromesse"></p>
+      <p id="infoAppui"></p>
       <h3>Comment ça démarre</h3>
-      <ul>
-        <li>Nous installons la ludothèque dans vos locaux.</li>
-        <li>Une animation de lancement fait découvrir les jeux.</li>
-        <li>Chaque trimestre, nous renouvelons la sélection.</li>
-      </ul>
-      <div class="calcul">
-        <label for="salaries"><strong>Combien de salariés ?</strong></label>
-        <input id="salaries" type="number" min="1" inputmode="numeric" value="30" />
-        <div class="resultat" id="resultat" aria-live="polite"></div>
-      </div>
+      <ul id="infoEtapes"></ul>
+      <div class="calcul" id="infoBloc"></div>
       <h3>Les conditions</h3>
-      <ul>
-        <li>Sans engagement.</li>
-        <li>Animation de lancement comprise dans le prix.</li>
-        <li>Usure normale et petites pièces perdues incluses.</li>
-        <li>Un jeu perdu ou inutilisable est facturé à son prix de remplacement.</li>
-      </ul>
-      <p style="margin-top:1.2rem"><button class="btn-primary" id="ludoDevis">Demander un devis</button></p>
+      <ul id="infoConditions"></ul>
+      <p style="margin-top:1.2rem"><button class="btn-primary" id="infoDevis">Demander un devis</button></p>
     </div>
   </div>
 
   <script src="app.js"></script>
-  <script src="formules.js"></script>
   <script>
     (() => {
-      const modale = document.getElementById('ludoModal');
-      const champ = document.getElementById('salaries');
-      const carte = document.querySelector('[data-ludo]').closest('.offer-card');
-      const paliers = [[30, 8, 60], [75, 12, 90], [150, 18, 130]];
+      const formules = {
+  "La Pause jeu": {
+    "promesse": "Cassez la routine du midi : des jeux courts réunissent vos collaborateurs, qu’ils travaillent côte à côte ou dans des services différents.",
+    "appui": "Nous apportons les jeux et expliquons les règles, vous n’avez rien à préparer.",
+    "etapes": [
+      "Vous choisissez la date et la salle.",
+      "Nous installons les tables de jeux courts.",
+      "Chacun rejoint une table, les règles sont expliquées sur place."
+    ],
+    "bref": [
+      [
+        "Durée",
+        "1h30, sur le temps de midi"
+      ],
+      [
+        "Lieu",
+        "Dans vos locaux"
+      ],
+      [
+        "Tarif",
+        "250 € HT"
+      ]
+    ],
+    "conditions": [
+      "Jeux fournis.",
+      "Règles expliquées.",
+      "Une salle avec des tables et des chaises à prévoir."
+    ]
+  },
+  "Team building": {
+    "promesse": "Faites coopérer vos équipes : en mêlant les services, le jeu fait dialoguer des collègues qui se connaissent peu et soude ceux qui travaillent ensemble.",
+    "appui": "Nous préparons et animons le tournoi, vous n’avez rien à organiser.",
+    "etapes": [
+      "Vous nous indiquez la date, l’effectif et votre objectif.",
+      "Nous composons les équipes avec vous.",
+      "Le jour J, nous animons le tournoi."
+    ],
+    "bref": [
+      [
+        "Durée",
+        "2h30"
+      ],
+      [
+        "Participants",
+        "12 à 20 personnes"
+      ],
+      [
+        "Tarif",
+        "De 450 à 600 € HT"
+      ]
+    ],
+    "conditions": [
+      "Jeux et animation inclus.",
+      "Dans vos locaux ou le lieu de votre choix.",
+      "Une salle avec des tables et des chaises à prévoir."
+    ]
+  },
+  "Afterwork": {
+    "promesse": "Prolongez la journée ensemble : dans un cadre détendu, les jeux d’ambiance brisent la glace entre les équipes et renforcent la cohésion.",
+    "appui": "Nous venons avec les jeux et un animateur, vous n’avez qu’à inviter.",
+    "etapes": [
+      "Vous nous indiquez la date, le lieu et le nombre de participants.",
+      "Nous choisissons des jeux d’ambiance adaptés au groupe.",
+      "L’animateur lance les parties et fait tourner les tables."
+    ],
+    "bref": [
+      [
+        "Moment",
+        "Après le travail"
+      ],
+      [
+        "Lieu",
+        "À convenir"
+      ],
+      [
+        "Tarif",
+        "À partir de 100 € HT"
+      ]
+    ],
+    "conditions": [
+      "Animateur sur place.",
+      "Formule adaptée à votre effectif.",
+      "Une salle avec des tables et des chaises à prévoir."
+    ]
+  },
+  "Ludothèque au bureau": {
+    "promesse": "Renforcez la coopération et la cohésion : un jeu suffit pour rapprocher les membres d’une même équipe et faire se rencontrer des collègues qui ne se connaissent pas encore.",
+    "appui": "Nous installons et renouvelons les jeux, vous n’avez rien à gérer.",
+    "etapes": [
+      "Nous installons la ludothèque dans vos locaux.",
+      "Une animation de lancement fait découvrir les jeux.",
+      "Chaque trimestre, nous renouvelons la sélection."
+    ],
+    "calcul": true,
+    "conditions": [
+      "Sans engagement.",
+      "Animation de lancement comprise dans le prix.",
+      "Usure normale et petites pièces perdues incluses.",
+      "Un jeu perdu ou inutilisable est facturé à son prix de remplacement."
+    ]
+  }
+};
+      const $ = id => document.getElementById(id);
+      const modale = $('infoModal');
+      const participants = document.querySelector('[name="entry.1352072285"]');
+      let choix = '';
 
       const calcule = () => {
-        const n = Math.floor(Number(champ.value));
-        const zone = document.getElementById('resultat');
+        const n = Math.floor(Number($('salaries').value));
+        const zone = $('resultat');
         if (!(n >= 1)) { zone.textContent = 'Saisissez votre nombre de salariés.'; return; }
-        const p = paliers.find(([max]) => n <= max);
-        zone.innerHTML = p
-          ? `<strong>${p[1]} jeux</strong> recommandés<br><strong>${p[2]} € HT / mois</strong>, soit ${(p[2] / n).toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} € par salarié`
+        const jeux = n <= 30 ? 8 : n <= 75 ? 12 : n <= 150 ? 18 : 0;
+        zone.innerHTML = jeux
+          ? `<strong>${jeux} jeux</strong> recommandés<br><strong>60 € HT / trimestre</strong>`
           : '<strong>Une ludothèque sur mesure</strong><br>Prix sur devis.';
       };
-      champ.addEventListener('input', calcule);
-      calcule();
 
+      const liste = t => t.map(x => `<li>${x}</li>`).join('');
+      const ouvre = nom => {
+        const f = formules[choix = nom];
+        $('infoTitre').textContent = nom;
+        $('infoPromesse').textContent = f.promesse;
+        $('infoAppui').textContent = f.appui;
+        $('infoEtapes').innerHTML = liste(f.etapes);
+        $('infoConditions').innerHTML = liste(f.conditions);
+        $('infoBloc').innerHTML = f.calcul
+          ? '<label for="salaries"><strong>Combien de salariés ?</strong></label><input id="salaries" type="number" min="1" inputmode="numeric" value="30" /><div class="resultat" id="resultat" aria-live="polite"></div>'
+          : f.bref.map(([k, v]) => `<p><strong>${k} :</strong> ${v}</p>`).join('');
+        if (f.calcul) { $('salaries').addEventListener('input', calcule); calcule(); }
+        modale.classList.add('open');
+        modale.querySelector('.product-sheet').scrollTop = 0;
+      };
       const ferme = () => modale.classList.remove('open');
-      carte.style.cursor = 'pointer';
-      carte.addEventListener('click', e => { e.preventDefault(); modale.classList.add('open'); });
+      const devis = nom => {
+        $('formule').value = nom;
+        $('devis').scrollIntoView({ behavior: 'smooth' });
+      };
+
+      document.querySelectorAll('[data-info]').forEach(lien => {
+        const carte = lien.closest('.offer-card');
+        carte.style.cursor = 'pointer';
+        carte.addEventListener('click', e => { e.preventDefault(); ouvre(lien.dataset.info); });
+      });
+      document.querySelectorAll('[data-devis]').forEach(b => b.addEventListener('click', e => {
+        e.preventDefault();
+        e.stopPropagation();
+        devis(b.dataset.devis);
+      }));
       modale.querySelectorAll('[data-ferme]').forEach(el => el.addEventListener('click', ferme));
       document.addEventListener('keydown', e => { if (e.key === 'Escape') ferme(); });
-      document.getElementById('ludoDevis').addEventListener('click', () => {
+      $('infoDevis').addEventListener('click', () => {
+        if (formules[choix].calcul) participants.value = $('salaries').value;
         ferme();
-        document.getElementById('formule').value = 'Ludothèque au bureau';
-        document.querySelector('[name="entry.1352072285"]').value = champ.value;
-        document.getElementById('devis').scrollIntoView({ behavior: 'smooth' });
+        devis(choix);
       });
     })();
-  </script>
-  <script>
-    document.querySelectorAll('[data-devis]').forEach(b => b.addEventListener('click', e => {
-      e.preventDefault();
-      e.stopPropagation();
-      document.getElementById('formule').value = b.dataset.devis;
-      document.getElementById('devis').scrollIntoView({ behavior: 'smooth' });
-    }));
   </script>
 </body>
 </html>
