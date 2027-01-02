@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — Déjoueurs</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    html { scroll-behavior: smooth; }
+    #message { scroll-margin-top: 90px; }
+    .hero-book { grid-template-columns: minmax(0, 1fr); }
+    .duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+    .box h2 { color: var(--forest); margin-bottom: .8rem; }
+    .box p { margin-bottom: .8rem; }
+    .box ul { padding-left: 1.2rem; }
+    .portrait { width: 120px; height: 120px; object-fit: cover; border-radius: 50%; border: 2px solid var(--brass); margin-bottom: 1rem; }
+    .form button:disabled { opacity: .55; cursor: default; }
+    @media (max-width: 700px) { .duo { grid-template-columns: minmax(0, 1fr); } }
+    .box { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; }
+    .form { display: grid; gap: .9rem; max-width: 640px; margin: 0 auto; }
+    .form label { display: grid; gap: .3rem; font-weight: 600; font-size: .9rem; }
+    .form input, .form select, .form textarea { font: inherit; padding: .65rem .8rem; border: 1px solid var(--border-strong); border-radius: 10px; background: #fff; width: 100%; }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-left">
+      <button class="burger-btn" id="burgerBtn" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button>
+      <a href="index.html" class="logo">🎲 Déjoueurs</a>
+    </div>
+    <form class="search-wrapper" action="catalogue.html">
+      <input type="text" name="q" placeholder="Rechercher un jeu..." autocomplete="off" />
+    </form>
+    <nav class="nav-links" id="navLinks">
+      <a href="catalogue.html" class="nav-link">Catalogue</a>
+      <a href="chez-vous.html" class="nav-link">Chez vous</a>
+      <a href="au-bureau.html" class="nav-link">Au bureau</a>
+      <a href="recrutement.html" class="nav-link">On recrute</a>
+      <a href="contact.html" class="nav-link active">Contact</a>
+    </nav>
+  </header>
+  <div class="menu-overlay" id="menuOverlay"></div>
+
+  <main class="container">
+    <section class="hero-book">
+      <div>
+        <span class="badge-hero">Contact • Strasbourg & Eurométropole</span>
+        <h1>Parlons jeux.</h1>
+        <p>Une question sur une soirée, une animation en entreprise, un jeu à emprunter ? Écrivez-moi.</p>
+        <div class="hero-actions">
+          <a href="#message" class="btn-primary">Écrire un message</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="duo">
+      <section class="box">
+        <!-- Photo : déposez image/portrait.jpg (carrée). Sans fichier, rien ne s'affiche. -->
+        <img class="portrait" src="image/portrait.jpg" alt="Portrait du fondateur de Déjoueurs" onerror="this.remove()" />
+        <h2>Qui suis-je ?</h2>
+        <!-- À COMPLÉTER : remplacez les passages entre crochets -->
+        <p>Je m’appelle <strong>[Prénom]</strong> et j’ai créé Déjoueurs à Strasbourg.</p>
+        <p>[Votre parcours et ce qui vous a donné envie de faire jouer les autres, en 2 ou 3 phrases.]</p>
+        <p>Mon jeu préféré du moment : <strong>[Nom du jeu]</strong>.</p>
+      </section>
+      <section class="box">
+        <h2>Déjoueurs, c’est quoi ?</h2>
+        <p>Déjoueurs réunit les gens autour d’un jeu de société, à Strasbourg et alentours.</p>
+        <ul>
+          <li><a href="chez-vous.html"><strong>Chez vous</strong></a> : nous apportons les jeux, expliquons les règles et animons.</li>
+          <li><a href="au-bureau.html"><strong>Au bureau</strong></a> : des formules pour faire se rencontrer les équipes.</li>
+          <li><a href="catalogue.html"><strong>Catalogue</strong></a> : des jeux à découvrir et à emprunter.</li>
+        </ul>
+        <p style="margin-top:.8rem">Vous voulez animer avec nous ? <a href="recrutement.html" style="text-decoration:underline">Voir le recrutement</a>.</p>
+      </section>
+    </div>
+
+    <section class="box" id="message">
+      <form class="form" id="contactForm" method="POST" target="envoi">
+        <h2>Une question ?</h2>
+        <label>Prénom et nom <input type="text" data-champ="nom" autocomplete="name" /></label>
+        <label>E-mail * <input type="email" data-champ="email" autocomplete="email" required /></label>
+        <label>Sujet <select data-champ="sujet"><option>Question générale</option><option>Soirée chez moi</option><option>Animation en entreprise</option><option>Emprunter un jeu</option><option>Autre</option></select></label>
+        <label>Message * <textarea data-champ="message" rows="5" required></textarea></label>
+        <p style="font-size:.8rem">* Obligatoire. Vos informations servent uniquement à répondre à votre message. Elles sont transmises via Google Forms.</p>
+        <button type="submit" class="btn-primary">Envoyer</button>
+        <p id="etat" role="status" hidden></p>
+      </form>
+      <iframe name="envoi" id="envoi" hidden></iframe>
+    </section>
+  </main>
+
+  <footer class="footer"><p>© 2026 Déjoueurs</p></footer>
+
+  <script>
+    // Remplacez null par la ligne affichée par le script Google (sans « const CONTACT = »)
+    const CONTACT = null;
+
+    const form = document.getElementById('contactForm');
+    const etat = document.getElementById('etat');
+    const dire = (texte) => { etat.textContent = texte; etat.hidden = false; };
+    let envoye = false;
+    if (CONTACT) {
+      form.action = CONTACT.action;
+      form.querySelectorAll('[data-champ]').forEach((c) => { c.name = CONTACT[c.dataset.champ]; });
+      form.addEventListener('submit', () => { envoye = true; });
+      document.getElementById('envoi').addEventListener('load', () => {
+        if (!envoye) return;
+        envoye = false;
+        form.reset();
+        dire('Merci, votre message est envoyé.');
+      });
+    } else {
+      form.querySelector('button').disabled = true;
+      form.addEventListener('submit', (e) => e.preventDefault());
+      dire('Le formulaire sera bientôt disponible.');
+    }
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>
