@@ -42,7 +42,9 @@
       overflow: hidden;
       transition: transform .18s ease, box-shadow .18s ease;
     }
+    .article-card { cursor: pointer; }
     .article-card:hover {
+      border-color: var(--brass);
       transform: translateY(-3px);
       box-shadow: 0 12px 28px rgba(0, 0, 0, .08);
     }
@@ -184,7 +186,7 @@
             <p class="article-excerpt">Toy Battle, JinxO, Rebirth… 7 jeux primés ou remarqués en 2026, et comment choisir le vôtre.</p>
             <div class="article-footer">
               <span class="section-sub">Par l’équipe Next Move</span>
-              <a href="meilleurs-jeux-2026.html" class="btn-secondary">Lire l’article</a>
+              <a href="blog/meilleurs-jeux-2026.html" class="btn-secondary">Lire l’article</a>
             </div>
           </div>
         </article>
@@ -326,6 +328,13 @@
         modalContent.innerHTML = card.querySelector('.article-full-content').innerHTML;
         modal.setAttribute('aria-hidden', 'false');
         modal.classList.add('open');
+      });
+
+      // Toute la box est cliquable
+      grid.addEventListener('click', (e) => {
+        const card = e.target.closest('.article-card');
+        if (!card || e.target.closest('a, button') || String(getSelection())) return;
+        card.querySelector('.article-footer a, .open-article').click();
       });
 
       backdrop.addEventListener('click', closeModal);
