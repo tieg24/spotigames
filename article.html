@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Article — Blog Déjoueurs</title>
+  <title>Article — Blog Next Move</title>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <style>
@@ -55,7 +55,7 @@
   <header class="navbar">
     <div class="nav-left">
       <button class="burger-btn" id="burgerBtn" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button>
-      <a href="index.html" class="logo">🎲 Déjoueurs</a>
+      <a href="index.html" class="logo">🎲 Next Move</a>
     </div>
     <div class="search-wrapper">
       <input type="text" id="searchInput" placeholder="Rechercher un jeu ou une quête..." autocomplete="off" />
@@ -86,7 +86,7 @@
     </section>
   </main>
 
-  <footer class="footer"><p>© 2026 Déjoueurs — Animations & Prêts de jeux de société.</p></footer>
+  <footer class="footer"><p>© 2026 Next Move — Animations & Prêts de jeux de société.</p></footer>
   <script src="app.js"></script>
   <script>
     (async function () {
@@ -104,13 +104,13 @@
         const post = articles.find((a) => a.slug === slug) || articles[0];
         if (!post) throw new Error("Aucun article");
 
-        document.title = `${post.title} — Blog Déjoueurs`;
+        document.title = `${post.title} — Blog Next Move`;
         titleEl.textContent = post.title;
         metaEl.innerHTML = `
           <span class="article-tag">${post.categoryLabel || post.category}</span>
           <span>${post.dateLabel || post.date}</span>
           <span>• ${post.readTime || "3 min"}</span>
-          <span>• ${post.author || "Déjoueurs"}</span>
+          <span>• ${post.author || "Next Move"}</span>
         `;
         if (post.image) {
           imgEl.src = post.image;
