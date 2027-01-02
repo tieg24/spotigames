@@ -1,15 +1,15 @@
 :root {
   --bg: #f6f1e6;
-  --bg-card: #fbf8f1;
+  --bg-card: #ffffff;
   --bg-hover: #f2ebdc;
-  --text: #2a241d;
-  --text-muted: #6e6355;
+  --text: #211c16;
+  --text-muted: #4f463a;
   --forest: #1f402e;
   --forest-hover: #29543c;
   --brass: #a88346;
-  --border: #ddd2be;
-  --border-strong: #c7b698;
-  --shadow: 0 6px 20px rgba(42, 36, 29, 0.06);
+  --border: #c7b698;
+  --border-strong: #a8936c;
+  --shadow: 0 10px 26px rgba(42, 36, 29, 0.14);
   --radius: 14px;
 }
 
@@ -52,9 +52,9 @@ a {
   justify-content: space-between;
   gap: 1rem;
   padding: 0.9rem 1.5rem;
-  background: rgba(246, 241, 230, 0.94);
+  background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--border);
+  border-bottom: 2px solid var(--brass);
 }
 
 .nav-left {
@@ -781,4 +781,28 @@ a {
   .games-grid .game-vibe { font-size: 0.72rem; line-height: 1.4; }
   .games-grid .game-price { font-size: 0.9rem; padding-top: 0.4rem; }
   .section:has(.games-grid) .swipe-hint { display: none; }
+}
+
+/* Style "cartes blanches" : les blocs ressortent du fond */
+.playlist-card, .offer-card, .game-card, .hero-book, .box, .bloc, .filters, .info-banner, details, .tableau {
+  box-shadow: var(--shadow);
+}
+.info-banner, details, .tableau {
+  background: var(--bg-card);
+}
+details, .tableau {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.9rem 1.2rem;
+}
+.footer {
+  background: var(--bg-card);
+}
+body .hero-b2b {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  padding: clamp(1.4rem, 3vw, 2.5rem);
+  margin-bottom: 2.8rem;
 }
