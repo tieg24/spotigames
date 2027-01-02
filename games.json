@@ -471,30 +471,6 @@
     "description": "Le village abrite des loups-garous. La nuit, ils choisissent une victime ; le jour, les habitants débattent et votent pour éliminer un suspect.\nDes rôles comme la voyante ou la sorcière apportent des indices. Un meneur de jeu anime la partie."
   },
   {
-    "id": "times-up",
-    "title": "Time’s Up !",
-    "emoji": "⏳",
-    "age": 12,
-    "ambiance": "survoltee",
-    "regles": "2",
-    "players": "4-12",
-    "duration": "30 min",
-    "complexity": "Facile",
-    "price_range": "20-30 €",
-    "playlists": [
-      "apero",
-      "tablee"
-    ],
-    "similar_to": [
-      "codenames",
-      "skyjo",
-      "uno"
-    ],
-    "vibe": "Faites deviner des célébrités en parlant, puis en un mot, puis en mimant.",
-    "affiliate_url": "https://www.philibertnet.com/",
-    "description": "En équipes, faites deviner le même paquet de personnalités au fil de trois manches.\nD’abord en parlant librement, puis avec un seul mot, enfin en mimant. La mémoire des manches précédentes provoque de grands fous rires."
-  },
-  {
     "id": "aventuriers-du-rail",
     "title": "Les Aventuriers du Rail",
     "emoji": "🚂",
@@ -697,78 +673,27 @@
     "description": "L’un de vous incarne un fantôme qui ne peut pas parler. Il distribue des cartes illustrées pour aider les médiums à élucider sa mort.\nChacun doit interpréter ses visions afin de trouver suspect, lieu et arme. Toute l’équipe réussit ou échoue ensemble."
   },
   {
-    "id": "cluedo",
-    "title": "Cluedo",
-    "emoji": "🕯️",
-    "age": 8,
-    "ambiance": "calme",
-    "regles": "10",
-    "players": "2-6",
-    "duration": "45 min",
-    "complexity": "Accessible",
-    "price_range": "20-30 €",
-    "playlists": [
-      "enquete",
-      "famille",
-      "pluie"
-    ],
-    "similar_to": [
-      "cascadia",
-      "codenames",
-      "splendor"
-    ],
-    "vibe": "Trouvez le coupable, l’arme et le lieu du crime.",
-    "affiliate_url": "https://www.philibertnet.com/",
-    "description": "Un crime a été commis dans le manoir. Parcourez les pièces et formulez des hypothèses sur le coupable, l’arme et le lieu.\nLes cartes que vos adversaires vous montrent permettent d’éliminer des pistes. Le premier à accuser juste gagne."
-  },
-  {
-    "id": "patchwork",
-    "title": "Patchwork",
-    "emoji": "🧵",
-    "age": 8,
-    "ambiance": "calme",
-    "regles": "10",
-    "players": "2",
-    "duration": "30 min",
-    "complexity": "Accessible",
-    "price_range": "25-30 €",
-    "playlists": [
-      "amoureux",
-      "cocooning"
-    ],
-    "similar_to": [
-      "skyteam",
-      "cascadia",
-      "harmonies"
-    ],
-    "vibe": "Assemblez à deux la plus belle couverture.",
-    "affiliate_url": "https://www.philibertnet.com/",
-    "description": "À deux, achetez des pièces de tissu avec des boutons et placez-les sur votre plateau pour former une couverture.\nChaque pièce coûte aussi du temps. Remplissez les espaces au mieux, car les trous font perdre des points."
-  },
-  {
-    "id": "pandemic",
-    "title": "Pandemic",
+    "id": "brass",
+    "title": "Brass",
     "emoji": "🧪",
-    "age": 8,
+    "age": 14,
     "ambiance": "calme",
     "regles": "10",
     "players": "2-4",
-    "duration": "45 min",
-    "complexity": "Familial",
-    "price_range": "35-45 €",
+    "duration": "90 min",
+    "complexity": "Expert",
+    "price_range": "70 €",
     "playlists": [
-      "coop",
-      "strategie",
-      "pluie"
+      "strategie"
     ],
     "similar_to": [
       "wingspan",
       "splendor",
       "aventuriers-du-rail"
     ],
-    "vibe": "Unissez vos forces pour stopper les épidémies mondiales.",
+    "vibe": "blabla",
     "affiliate_url": "https://www.philibertnet.com/",
-    "description": "Quatre maladies se propagent dans le monde. Chacun a un rôle et ses talents pour voyager, soigner et rechercher des remèdes.\nDécidez ensemble des priorités : il faut découvrir les quatre remèdes avant d’être débordés."
+    "description": "blabla"
   },
   {
     "id": "kingdomino",
@@ -820,30 +745,3 @@
     "affiliate_url": "https://www.philibertnet.com/",
     "description": "Posez des pièces en alignant soit la même couleur, soit la même forme, sans doublon.\nChaque ligne agrandie rapporte des points, et une ligne complète de six déclenche un bonus. Simple à comprendre, stratégique à jouer."
   },
-  {
-    "id": "jungle-speed",
-    "title": "Jungle Speed",
-    "emoji": "🌴",
-    "age": 7,
-    "ambiance": "survoltee",
-    "regles": "2",
-    "players": "2-10",
-    "duration": "15 min",
-    "complexity": "Facile",
-    "price_range": "15-20 €",
-    "playlists": [
-      "apero",
-      "tablee",
-      "soleil",
-      "voyage"
-    ],
-    "similar_to": [
-      "skyjo",
-      "uno",
-      "trio"
-    ],
-    "vibe": "Attrapez le totem avant votre adversaire.",
-    "affiliate_url": "https://www.philibertnet.com/",
-    "description": "Retournez vos cartes à tour de rôle. Quand deux symboles identiques apparaissent, les joueurs concernés se ruent sur le totem.\nLes formes se ressemblent et les cartes spéciales sèment la pagaille. Le premier sans carte gagne."
-  }
-]
